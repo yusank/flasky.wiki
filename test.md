@@ -1,4 +1,8 @@
 #远程库
+- [github]()
+- [添加远程库]()
+- [从远程库克隆]()
+
 本地库的基本知识学的差不多了，先让我们看看Git的远程仓库。
 ###github
 github就是提供Git仓库托管服务的，所以，只要注册一个GitHub账号，就可以免费获得Git远程仓库。
@@ -60,7 +64,7 @@ Branch master set up to track remote branch master from origin.
 由于远程库是空的，我们第一次推送master分支时，加上了`-u`参数，Git不但会把本地的`master`分支内容推送的远程新的`master`分支，还会把本地的`master`分支和远程的`master`分支关联起来，在以后的推送或者拉取时就可以简化命令。
 
 推送成功后，可以立刻在GitHub页面中看到远程库的内容已经和本地一模一样：<br>
-![5](http://www.liaoxuefeng.com/files/attachments/00138490848464619aebd9a2bb0493c83e132ca1eed6f66000/0)<br>
+![5](http://www.liaoxuefeng.com/files/attachments/00138490848464619aebd9a2bb0493c83e132ca1eed6f66000/0)<br><br>
 从现在起，只要本地作了提交，就可以通过命令：
 ```shell
 $ git push origin master
@@ -84,3 +88,25 @@ Warning: Permanently added 'github.com' (RSA) to the list of known hosts.
 
 如果你实在担心有人冒充GitHub服务器，输入`yes`前可以对照GitHub的RSA Key的指纹信息是否与SSH连接给出的一致。
 ###从远程库克隆
+假设，我们有个项目在托管在github但是本地没有，或者有个团队的共同项目要在本地编译的话，怎么办？
+这儿有个项目叫`flasky`，：
+我们在github上打开这个项目，按右边的“Clone or Download”，就会得到SSH key：“git@github.com:yusank/flasky.git”
+现在，远程库已经准备好了，下一步是用命令git clone克隆一个本地库：
+```shell
+$ git clone git@github.com:yusank/flasky.git
+Cloning into 'flasky'...
+remote: Counting objects: 35, done.
+remote: Total 3 (delta 0), reused 0 (delta 0)
+Receiving objects: 100% (35/35), done.
+
+$ flasky git:(master) ls
+app        data_dev.sqlite  migrations   README.MD        tests
+config.py  manage.py        __pycache__  requirments.txt
+$ flasky git:(master) 
+```
+如果有多个人协作开发，那么每个人各自从远程克隆一份就可以了。
+
+你也许还注意到，GitHub给出的地址不止一个，还可以用 https://github.com/yusank/flasky.git 这样的地址。实际上，Git支持多种协议，默认的git://使用ssh，但也可以使用https等其他协议。
+
+使用https除了速度慢以外，还有个最大的麻烦是每次推送都必须输入口令，但是在某些只开放http端口的公司内部就无法使用ssh协议而只能用https。
+
